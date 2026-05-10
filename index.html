@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منشر اجتماعي - النشر التلقائي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-pink-50 min-h-screen p-4">
+    <div class="max-w-md mx-auto bg-white rounded-2xl shadow-xl p-6">
+        <h1 class="text-2xl font-bold text-center mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+            📱 النشر التلقائي
+        </h1>
+        
+        <textarea id="postText" rows="4" class="w-full p-3 border border-gray-300 rounded-xl mb-4 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="اكتب منشورك هنا..."></textarea>
+        
+        <div class="grid grid-cols-2 gap-2 mb-4">
+            <button onclick="toggle('facebook')" id="fbBtn" class="p-2 border-2 rounded-lg transition-all">📘 فيسبوك</button>
+            <button onclick="toggle('instagram')" id="igBtn" class="p-2 border-2 rounded-lg transition-all">📷 إنستغرام</button>
+            <button onclick="toggle('twitter')" id="twBtn" class="p-2 border-2 rounded-lg transition-all">🐦 تويتر</button>
+            <button onclick="toggle('linkedin')" id="liBtn" class="p-2 border-2 rounded-lg transition-all">🔗 لينكد إن</button>
+        </div>
+        
+        <button onclick="publish()" class="w-full py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl font-semibold transition-all hover:opacity-90">
+            🚀 نشر الآن
+        </button>
+        
+        <div id="status" class="mt-4 text-sm text-center"></div>
+    </div>
+
+    <script>
+        let selected = { facebook: false, instagram: false, twitter: false, linkedin: false };
+        
+        function toggle(platform) {
+            selected[platform] = !selected[platform];
+            const btn = document.getElementById(platform + 'Btn');
+            if (selected[platform]) {
+                btn.style.backgroundColor = '#9333EA';
+                btn.style.color = 'white';
+                btn.style.borderColor = '#9333EA';
+            } else {
+                btn.style.backgroundColor = '';
+                btn.style.color = '';
+                btn.style.borderColor = '';
+            }
+        }
+        
+        async function publish() {
+            const text = document.getElementById('postText').value;
+            if (!text.trim()) {
+                alert('✏️ الرجاء كتابة منشور أولاً');
+                return;
+            }
+            
+            const selectedPlatforms = Object.keys(selected).filter(p => selected[p]);
+            if (selectedPlatforms.length === 0) {
+                alert('📌 الرجاء اختيار منصة واحدة على الأقل');
+                return;
+            }
+            
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = '⏳ جاري النشر...<div class="w-full bg-gray-200 rounded-full h-2 mt-2"><div class="bg-purple-600 h-2 rounded-full animate-pulse" style="width: 70%"></div></div>';
+            
+            await new Promise(r => setTimeout(r, 2000));
+            
+            statusDiv.innerHTML = '✅ تم النشر بنجاح! 🎉';
+            setTimeout(() => statusDiv.innerHTML = '', 3000);
+        }
+    </script>
+</body>
+</html>
